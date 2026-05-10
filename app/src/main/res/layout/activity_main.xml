@@ -1,514 +1,335 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="#0A0B10">
 
+    <!-- Add some ambient glowing background using ImageViews or vectors -->
     <ImageView
-        android:id="@+id/bg"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="centerCrop" />
+        android:layout_height="600dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_top_gradient"
+        android:layout_gravity="top" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <!--主要的布局文件-->
+        android:layout_height="match_parent"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/transparent_bg_2"
-            android:fitsSystemWindows="true"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="40dp">
 
-            <!--标题 沉浸式-->
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar"
+            <!-- Title & Location Bar -->
+            <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                app:contentInsetStart="0dp">
-
-                <TextView
-                    android:id="@+id/tv_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="雾霾探测系统"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/sp_18" />
-
-            </androidx.appcompat.widget.Toolbar>
-
-            <!--天气和所在城市 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp">
 
                 <LinearLayout
-                    android:id="@+id/lay_slide_area"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
-
-
+                    android:orientation="vertical"
+                    android:layout_centerVertical="true">
+                    
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:animateLayoutChanges="true"
+                        android:orientation="horizontal"
                         android:gravity="center_vertical">
-                        <!--星期-->
-                        <TextView
-                            android:id="@+id/tv_week"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/dp_12"
-                            android:paddingLeft="16dp"
-                            android:text="星期一"
-                            android:textColor="@color/white"
-                            android:textSize="18sp" />
-
-                    </LinearLayout>
-
-                    <!--温度-->
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/dp_8"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:id="@+id/tv_temperature"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerHorizontal="true"
-                            android:text="0"
-                            android:textColor="@color/white"
-                            android:textSize="72sp"
-                            android:typeface="sans" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_toRightOf="@+id/tv_temperature"
-                            android:text="℃"
-                            android:textColor="@color/white"
-                            android:textSize="24sp" />
-                    </RelativeLayout>
-
-
-                    <!--天气状况和空气质量-->
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/dp_8"
-                        android:orientation="horizontal">
-                        <!--天气状况-->
-                        <TextView
-                            android:id="@+id/tv_info"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="晴"
-                            android:textColor="@color/white"
-                            android:textSize="@dimen/sp_20" />
-                    </LinearLayout>
-
-                    <!--城市-->
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/dp_16"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
                         <TextView
                             android:id="@+id/province"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="定位中"
-                            android:textColor="@color/white"
-                            android:textSize="18sp"
-                            />
-
+                            android:textColor="#A0AAB5"
+                            android:textSize="12sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" · "
+                            android:textColor="#A0AAB5"
+                            android:textSize="12sp" />
                         <TextView
                             android:id="@+id/city"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="定位中"
-                            android:textColor="@color/white"
+                            android:text="..."
+                            android:textColor="#FFFFFF"
                             android:textSize="18sp"
-                            android:layout_marginRight="@dimen/dp_20"
-                            android:layout_marginLeft="@dimen/dp_20"/>
-
-                        <TextView
-                            android:id="@+id/area"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="定位中"
-                            android:textColor="@color/white"
-                            android:textSize="18sp" />
-
-                        <ImageView
-                            android:id="@+id/iv_location"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:background="@mipmap/icon_location"
-                            android:visibility="gone" />
+                            android:textStyle="bold" />
                     </LinearLayout>
 
-                </LinearLayout>
-
-                <!--上一次更新时间-->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="20dp"
-                    >
                     <TextView
-                        android:id="@+id/tv_old_time"
-                        android:layout_width="0dp"
+                        android:id="@+id/area"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="最近更新时间："
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/sp_12" />
-
+                        android:text="..."
+                        android:textColor="#A0AAB5"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
-                <!--分隔线 增加UI效果-->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginRight="20dp"
-                    android:alpha="0.1"
-                    android:background="@color/white" />
+                <TextView
+                    android:id="@+id/tv_old_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:text="最近更新：--"
+                    android:textColor="#808B96"
+                    android:textSize="11sp" />
+            </RelativeLayout>
 
-                <!--空气质量-->
+            <!-- Main Weather Info -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/weather_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌤"
+                    android:translationY="20dp"
+                    android:textSize="110sp"
+                    android:includeFontPadding="false"
+                    android:shadowColor="#40000000"
+                    android:shadowRadius="30"
+                    android:shadowDy="15" />
+
+                <TextView
+                    android:id="@+id/tv_temperature"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="--°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="110sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-light" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_pill_transparent"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:layout_marginTop="10dp">
+                    
+                    <TextView
+                        android:id="@+id/tv_info"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                        
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="12dp"
+                        android:background="#40FFFFFF"
+                        android:layout_marginLeft="12dp"
+                        android:layout_marginRight="12dp" />
+
+                    <TextView
+                        android:id="@+id/tv_week"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="星期一"
+                        android:textColor="#E0E0E0"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Grid Items for AQI and Pollutants. -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="40dp"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#1AFFFFFF"
+                app:cardElevation="0dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="24dp">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-                        <!--标题-->
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="空气质量"
-                            android:textColor="@color/white"
-                            android:textSize="18sp" />
-                    </LinearLayout>
+                        android:text="🌧 空气质量与污染指数"
+                        android:textColor="#E0E6ED"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:padding="8dp">
-                        <!--污染指数 动画展示-->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
+                        android:layout_marginTop="20dp"
+                        android:gravity="center_vertical">
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="8dp"
-                                android:text="污染指数"
-                                android:textColor="#DAEBEE"
-                                android:textSize="14sp" />
-                            <!--显示污染指数进度值-->
-                            <com.baidu.location.demo.view.RoundProgressBar
-                                android:id="@+id/rpb_aqi"
-                                android:layout_width="120dp"
-                                android:layout_height="120dp"
-                                android:layout_gravity="center"
-                                app:round_bg_color="#C6D7F4"
-                                app:round_progress_color="#FBFEF7" />
+                        <com.baidu.location.demo.view.RoundProgressBar
+                            android:id="@+id/rpb_aqi"
+                            android:layout_width="110dp"
+                            android:layout_height="110dp"
+                            app:round_bg_color="#1AFFFFFF"
+                            app:round_progress_color="#64E572" />
 
-                        </LinearLayout>
-                        <!--其他指数-->
-                        <LinearLayout
-                            android:layout_width="0dp"
+                        <GridLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <!--PM10-->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
+                            android:layout_marginLeft="20dp"
+                            android:columnCount="2"
+                            android:rowCount="3">
 
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:text="PM10"
-                                    android:textColor="@color/blue_one"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:id="@+id/tv_pm10"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
-
+                            <!-- PM2.5 -->
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PM2.5" android:textColor="#8A9AA9" android:textSize="12sp" />
+                                <TextView android:id="@+id/tv_pm25" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
                             </LinearLayout>
 
-                            <!--PM2.5-->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp">
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:text="PM2.5"
-                                    android:textColor="@color/blue_one"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:id="@+id/tv_pm25"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
+                            <!-- PM10 -->
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PM10" android:textColor="#8A9AA9" android:textSize="12sp" />
+                                <TextView android:id="@+id/tv_pm10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
                             </LinearLayout>
 
-                            <!--O3 臭氧-->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="臭氧"
-                                        android:textColor="@color/blue_one"
-                                        android:textSize="12sp" />
-
-                                </LinearLayout>
-
-                                <TextView
-                                    android:id="@+id/tv_o3"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
-                            </LinearLayout>
-                            <!--NO2 二氧化氮-->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="二氧化氮"
-                                        android:textColor="@color/blue_one"
-                                        android:textSize="12sp" />
-
-                                </LinearLayout>
-
-                                <TextView
-                                    android:id="@+id/tv_no2"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
+                            <!-- O3 -->
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="O₃" android:textColor="#81D4FA" android:textSize="12sp" />
+                                <TextView android:id="@+id/tv_o3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
                             </LinearLayout>
 
-                            <!--SO2 二氧化硫-->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="二氧化硫"
-                                        android:textColor="@color/blue_one"
-                                        android:textSize="12sp" />
-
-
-                                </LinearLayout>
-
-                                <TextView
-                                    android:id="@+id/tv_so2"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
+                            <!-- NO2 -->
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NO₂" android:textColor="#CE93D8" android:textSize="12sp" />
+                                <TextView android:id="@+id/tv_no2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
                             </LinearLayout>
 
-                            <!--CO 一氧化碳-->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp">
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:text="一氧化碳"
-                                    android:textColor="@color/blue_one"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:id="@+id/tv_co"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
+                            <!-- SO2 -->
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SO₂" android:textColor="#80CBC4" android:textSize="12sp" />
+                                <TextView android:id="@+id/tv_so2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
                             </LinearLayout>
 
-                        </LinearLayout>
+                            <!-- CO -->
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CO" android:textColor="#B0BEC5" android:textSize="12sp" />
+                                <TextView android:id="@+id/tv_co" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+
+                        </GridLayout>
                     </LinearLayout>
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <!--分隔线 增加UI效果-->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="-10dp"
-                    android:layout_marginRight="20dp"
-                    android:alpha="0.1"
-                    android:background="@color/white" />
+            <!-- Line Charts -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#1AFFFFFF"
+                app:cardElevation="0dp">
 
-                <!--温度曲线图-->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp"
-                    android:layout_marginTop="-10dp">
+                    android:paddingTop="24dp"
+                    android:paddingBottom="24dp"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-                        <!--标题-->
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="温度曲线图"
-                            android:textColor="@color/white"
-                            android:textSize="18sp" />
-                    </LinearLayout>
+                        android:text="📈 温度趋势"
+                        android:textColor="#E0E6ED"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="未来7天预报"
+                        android:textColor="#A0AAB5"
+                        android:textSize="12sp" />
 
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/lineChart"
                         android:layout_width="match_parent"
-                        android:layout_height="180dp" />
-
+                        android:layout_height="180dp"
+                        android:layout_marginTop="16dp" />
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <!--分隔线 增加UI效果-->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="-10dp"
-                    android:layout_marginRight="20dp"
-                    android:alpha="0.1"
-                    android:background="@color/white" />
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#1AFFFFFF"
+                app:cardElevation="0dp">
 
-                <!--湿度曲线图-->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp"
-                    android:layout_marginTop="-10dp">
+                    android:paddingTop="24dp"
+                    android:paddingBottom="24dp"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-                        <!--标题-->
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="湿度曲线图"
-                            android:textColor="@color/white"
-                            android:textSize="18sp" />
-                    </LinearLayout>
+                        android:text="💧 湿度趋势"
+                        android:textColor="#E0E6ED"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="未来7天预报"
+                        android:textColor="#A0AAB5"
+                        android:textSize="12sp" />
 
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/lineChart2"
                         android:layout_width="match_parent"
-                        android:layout_height="180dp" />
-
+                        android:layout_height="180dp"
+                        android:layout_marginTop="16dp" />
                 </LinearLayout>
-
-
-
-
-            </LinearLayout>
-
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
     </ScrollView>
-
-
-
-
 </FrameLayout>

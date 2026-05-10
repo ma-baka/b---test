@@ -39,7 +39,6 @@ public class MainActivity extends CheckPermissionsActivity {
     private TextView mProvince;
     private TextView mCity;
     private TextView mArea;
-    private ImageView mbg;
     private LocationClient mLocClientOne = null;
     private TextView mpm10;
     private TextView mpm25;
@@ -49,6 +48,7 @@ public class MainActivity extends CheckPermissionsActivity {
     private TextView mco;
     private TextView mtemp;
     private TextView mweather;
+    private TextView mweatherIcon;
     private TextView mtime;
     private TextView mweek;
     private String aqi;
@@ -66,7 +66,8 @@ public class MainActivity extends CheckPermissionsActivity {
     private ArrayList<String> min_temp_list;
     private ArrayList<String> date_list;
     private List<String> xDataList1;
-    private List<Entry> yDataList1;
+    private List<Entry> yDataMaxList;
+    private List<Entry> yDataMinList;
     private List<String> xDataList2;
     private List<Entry> yDataList2;
     public String provinceStr;
@@ -105,27 +106,24 @@ public class MainActivity extends CheckPermissionsActivity {
         mco = findViewById(R.id.tv_co);
         mtemp = findViewById(R.id.tv_temperature);
         mweather = findViewById(R.id.tv_info);
+        mweatherIcon = findViewById(R.id.weather_icon);
         mtime = findViewById(R.id.tv_old_time);
         mweek = findViewById(R.id.tv_week);
-        mbg = findViewById(R.id.bg);
         lineChart = findViewById(R.id.lineChart);
         lineChart2 = findViewById(R.id.lineChart2);
-        //加载背景图片
-        Glide.with(this).load(R.drawable.bg).into(mbg);
         //获取日期
         mweek.setText("星期"+ Weektime.StringData());
         startOneLocaton();
 
     }
 
-    //获取今天的空气质量（精确到市）
+    //获取今天的空气质量（Open-Meteo免费API）
     private void get_air(String city) {
-        //使用Get异步请求
+        String url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + mCurrentLat
+                + "&longitude=" + mCurrentLon
+                + "&current=european_aqi,pm2_5,pm10,sulphur_dioxide,nitrogen_dioxide,carbon_monoxide,ozone";
         OkHttpClient client = new OkHttpClient();
-        Request request = new Request.Builder()
-                //拼接访问地址
-                .url("https://free-api.heweather.net/s6/air/now?key=3086e91d66c04ce588a7f538f917c7f4&location=" + city)
-                .build();
+        Request request = new Request.Builder().url(url).build();
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
@@ -134,25 +132,19 @@ public class MainActivity extends CheckPermissionsActivity {
             @Override
             public void onResponse(Call call, Response response) throws IOException {
                 if(response.isSuccessful()){
-                    //回调的方法执行在子线程
                     JSONObject result_json= null;
                     try {
                         result_json = JSON.parseObject(response.body().string());
-                        JSONArray jsonArray = result_json.getJSONArray("HeWeather6");
-                        JSONObject object = jsonArray.getJSONObject(0);
-                        String tem = object.getString("air_now_city");
-                        try {
-                            JSONObject jb = JSON.parseObject(tem);
-                            aqi = jb.getString("aqi");
-                            pm10 = jb.getString("pm10");
-                            pm25 = jb.getString("pm25");
-                            no2 = jb.getString("no2");
-                            so2 = jb.getString("so2");
-                            o3 = jb.getString("o3");
-                            co = jb.getString("co");
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
+                        JSONObject current = result_json.getJSONObject("current");
+                        aqi = current.getString("european_aqi");
+                        pm10 = current.getString("pm10");
+                        pm25 = current.getString("pm2_5");
+                        no2 = current.getString("nitrogen_dioxide");
+                        so2 = current.getString("sulphur_dioxide");
+                        o3 = current.getString("ozone");
+                        // CO conversion: μg/m³ → mg/m³
+                        float co_ug = Float.parseFloat(current.getString("carbon_monoxide"));
+                        co = String.valueOf(Math.round(co_ug / 1000.0 * 10) / 10.0);
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
@@ -173,13 +165,19 @@ public class MainActivity extends CheckPermissionsActivity {
         });
     }
 
+    // 和风天气新版API配置
+    private static final String QWEATHER_KEY = "你的和风天气KEY";
+    private static final String QWEATHER_HOST = "你的和风天气API_HOST";
+
+    private double mCurrentLat = 0;
+    private double mCurrentLon = 0;
+
     //获取今天的天气和温度
     private void get_weather(String area) {
-        //使用Get异步请求
+        String lonlat = mCurrentLon + "," + mCurrentLat;
         OkHttpClient client = new OkHttpClient();
         Request request = new Request.Builder()
-                //拼接访问地址
-                .url("https://free-api.heweather.net/s6/weather/now?key=3086e91d66c04ce588a7f538f917c7f4&location=" + area)
+                .url("https://" + QWEATHER_HOST + "/v7/weather/now?key=" + QWEATHER_KEY + "&location=" + lonlat)
                 .build();
         client.newCall(request).enqueue(new Callback() {
             @Override
@@ -188,21 +186,16 @@ public class MainActivity extends CheckPermissionsActivity {
             }
             @Override
             public void onResponse(Call call, Response response) throws IOException {
-                if(response.isSuccessful()){//回调的方法执行在子线程。
+                if(response.isSuccessful()){
                     JSONObject result_json2= null;
                     try {
                         result_json2 = JSON.parseObject(response.body().string());
-                        JSONArray jsonArray2 = result_json2.getJSONArray("HeWeather6");
-                        JSONObject object2 = jsonArray2.getJSONObject(0);
-                        // 天气和温度
-                        String now_weather = object2.getString("now");
-                        JSONObject json3 = JSON.parseObject(now_weather);
-                        weather = json3.getString("cond_txt");
-                        temp = json3.getString("tmp");
-                        // 更新时间
-                        String up_time = object2.getString("update");
-                        JSONObject json4 = JSON.parseObject(up_time);
-                        time = json4.getString("loc");
+                        if ("200".equals(result_json2.getString("code"))) {
+                            JSONObject now = result_json2.getJSONObject("now");
+                            temp = now.getString("temp");
+                            weather = now.getString("text");
+                            time = now.getString("obsTime");
+                        }
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
@@ -212,7 +205,9 @@ public class MainActivity extends CheckPermissionsActivity {
                     public void run() {
                         mweather.setText(weather);
                         mtemp.setText(temp);
-                        mtime.setText("最近更新时间: " + time);
+                        setWeatherIcon(weather);
+                        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault());
+                        mtime.setText("最近更新时间: " + sdf.format(new java.util.Date()));
                     }
                 });
             }
@@ -220,11 +215,10 @@ public class MainActivity extends CheckPermissionsActivity {
     }
     //获取一周温湿度数据
     private void get_forecast(String area) {
-        //使用Get异步请求
+        String lonlat = mCurrentLon + "," + mCurrentLat;
         OkHttpClient client = new OkHttpClient();
         Request request = new Request.Builder()
-                //拼接访问地址
-                .url("https://free-api.heweather.net/s6/weather/forecast?key=3086e91d66c04ce588a7f538f917c7f4&location=" + area)
+                .url("https://" + QWEATHER_HOST + "/v7/weather/7d?key=" + QWEATHER_KEY + "&location=" + lonlat)
                 .build();
         client.newCall(request).enqueue(new Callback() {
             @Override
@@ -233,29 +227,28 @@ public class MainActivity extends CheckPermissionsActivity {
             }
             @Override
             public void onResponse(Call call, Response response) throws IOException {
-                if(response.isSuccessful()){//回调的方法执行在子线程。
+                if(response.isSuccessful()){
                     JSONObject result_json3= null;
                     try {
                         result_json3 = JSON.parseObject(response.body().string());
-                        JSONArray jsonArray3 = result_json3.getJSONArray("HeWeather6");
-                        JSONObject object3 = jsonArray3.getJSONObject(0);
-                        JSONArray forecast = object3.getJSONArray("daily_forecast");
-//                        System.out.println((forecast));
-                        hum_list = new ArrayList<String>();
-                        max_temp_list = new ArrayList<String>();
-                        min_temp_list = new ArrayList<String>();
-                        date_list = new ArrayList<String>();
-                        for(int i=0;i<forecast.size();i++){
-                            JSONObject hum = forecast.getJSONObject(i);
-                            hum_list.add(hum.get("hum").toString());
-                            max_temp_list.add(hum.get("tmp_max").toString());
-                            min_temp_list.add(hum.get("tmp_min").toString());
-                            date_list.add(hum.get("date").toString().substring(6)); // 截取月日
+                        if ("200".equals(result_json3.getString("code"))) {
+                            JSONArray forecast = result_json3.getJSONArray("daily");
+                            hum_list = new ArrayList<String>();
+                            max_temp_list = new ArrayList<String>();
+                            min_temp_list = new ArrayList<String>();
+                            date_list = new ArrayList<String>();
+                            for(int i=0;i<forecast.size();i++){
+                                JSONObject day = forecast.getJSONObject(i);
+                                hum_list.add(day.get("humidity").toString());
+                                max_temp_list.add(day.get("tempMax").toString());
+                                min_temp_list.add(day.get("tempMin").toString());
+                                String date = day.get("fxDate").toString();
+                                date_list.add(date.substring(5)); // 截取月-日
+                            }
                         }
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
-
                 }
                 MainActivity.this.runOnUiThread(new Runnable() {
                     @Override
@@ -269,30 +262,30 @@ public class MainActivity extends CheckPermissionsActivity {
     }
 
     /**
-     * 绘制温度曲线图
+     * 绘制温度曲线图（最高+最低双线）
      */
     private void plot_temp(){
-        xDataList1 = new ArrayList<>();// x轴数据源
-        yDataList1 = new ArrayList<>();// y轴数据数据源
+        if (date_list == null || max_temp_list == null || min_temp_list == null) return;
+        xDataList1 = new ArrayList<>();
+        yDataMaxList = new ArrayList<>();
+        yDataMinList = new ArrayList<>();
         for (int i = 0; i < 7; i++) {
-            // x轴显示的数据
             xDataList1.add(date_list.get(i));
-            // y轴显示的数据(平均温度)
-            Float a1 = Float.parseFloat(max_temp_list.get(i));
-            Float a2 = Float.parseFloat(min_temp_list.get(i));
-            Float value = (a1 + a2) / 2;
-            yDataList1.add(new Entry(value, i));
+            yDataMaxList.add(new Entry(Float.parseFloat(max_temp_list.get(i)), i));
+            yDataMinList.add(new Entry(Float.parseFloat(min_temp_list.get(i)), i));
         }
-        //显示图表,参数（ 上下文，图表对象， X轴数据，Y轴数据，图表标题，曲线图例名称，坐标点击弹出提示框中数字单位）
-        ChartUtil.showChart(MainActivity.this, lineChart, xDataList1, yDataList1, "", "平均温度","℃");
+        ChartUtil.showDualChart(MainActivity.this, lineChart, xDataList1,
+                yDataMaxList, "最高温度", 0xFFFF9800,
+                yDataMinList, "最低温度", 0xFF2196F3);
     }
 
     /**
      * 绘制湿度曲线图
      */
     private void plot_hum(){
-        xDataList2 = new ArrayList<>();// x轴数据源
-        yDataList2 = new ArrayList<>();// y轴数据数据源
+        if (date_list == null || hum_list == null) return;
+        xDataList2 = new ArrayList<>();
+        yDataList2 = new ArrayList<>();
         for (int i = 0; i < 7; i++) {
             // x轴显示的数据
             xDataList2.add(date_list.get(i));
@@ -366,6 +359,8 @@ public class MainActivity extends CheckPermissionsActivity {
             provinceStr = location.getProvince();
             cityStr = location.getCity();
             areaStr = location.getDistrict();
+            mCurrentLat = location.getLatitude();
+            mCurrentLon = location.getLongitude();
             if (null != provinceStr) {
                 mProvince.setText(provinceStr);
             }
@@ -393,17 +388,35 @@ public class MainActivity extends CheckPermissionsActivity {
     /**
      * 展示基础数据
      */
+    private void setWeatherIcon(String weatherText) {
+        if (weatherText == null) return;
+        String icon;
+        if (weatherText.contains("雷")) icon = "⛈️";
+        else if (weatherText.contains("雨")) icon = "🌧️";
+        else if (weatherText.contains("雪")) icon = "❄️";
+        else if (weatherText.contains("雾") || weatherText.contains("霾") || weatherText.contains("沙")) icon = "🌫️";
+        else if (weatherText.contains("多云") || weatherText.contains("曇")) icon = "⛅";
+        else if (weatherText.contains("晴")) icon = "☀️";
+        else if (weatherText.contains("阴")) icon = "☁️";
+        else if (weatherText.contains("风")) icon = "💨";
+        else icon = "🌤️";
+        mweatherIcon.setText(icon);
+    }
+
     private void showAirBasicData(String data) {
-        rpbAqi.setMaxProgress(300);//最大进度，用于计算
-        rpbAqi.setMinText("0");//设置显示最小值
+        if (data == null || data.isEmpty()) {
+            data = "0";
+        }
+        rpbAqi.setMaxProgress(300);
+        rpbAqi.setMinText("0");
         rpbAqi.setMinTextSize(32f);
-        rpbAqi.setMaxText("300");//设置显示最大值
+        rpbAqi.setMaxText("300");
         rpbAqi.setMaxTextSize(32f);
-        rpbAqi.setProgress(Float.parseFloat(data));//当前进度
-        rpbAqi.setArcBgColor(getResources().getColor(R.color.arc_bg_color));//圆弧的颜色
-        rpbAqi.setProgressColor(getResources().getColor(R.color.arc_progress_color));//进度圆弧的颜
-        rpbAqi.setFirstText(data);//空气质量值
-        rpbAqi.setFirstTextSize(64f);//第二行文本的字体大小
+        rpbAqi.setProgress(Float.parseFloat(data));
+        rpbAqi.setArcBgColor(getResources().getColor(R.color.arc_bg_color));
+        rpbAqi.setProgressColor(getResources().getColor(R.color.arc_progress_color));
+        rpbAqi.setFirstText(data);
+        rpbAqi.setFirstTextSize(64f);
         rpbAqi.setMinText("0");
         rpbAqi.setMinTextColor(getResources().getColor(R.color.arc_progress_color));
     }

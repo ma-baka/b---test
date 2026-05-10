@@ -6,8 +6,8 @@
         <item name="colorPrimaryDark">#00000000</item>
         <item name="colorAccent">@color/colorAccent</item>
 
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item><!--透明背景-->
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowBackground">#0D1B2A</item>
     </style>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
@@ -36,8 +36,7 @@
     </declare-styleable>
 
     <style name="ThemeSplash" parent="Theme.AppCompat.Light.NoActionBar">
-        <!--<item name="android:background">@mipmap/ic_launcher</item>-->
-        <item name="android:windowBackground">@drawable/qidong</item>
+        <item name="android:windowBackground">#0D1B2A</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFullscreen">true</item>
         <item name="windowActionBar">false</item>

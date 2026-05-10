@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+
+    <!-- Background squircle/circle -->
+    <path android:pathData="M 96, 96 m -86, 0 a 86,86 0 1,0 172,0 a 86,86 0 1,0 -172,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="96" android:startY="10"
+                android:endX="96" android:endY="182"
+                android:type="linear">
+                <item android:color="#4FC3F7" android:offset="0"/>
+                <item android:color="#0288D1" android:offset="1"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sun Halo / Glow -->
+    <path
+        android:fillColor="#33FFE082"
+        android:pathData="M 130, 80 m -42, 0 a 42,42 0 1,0 84,0 a 42,42 0 1,0 -84,0" />
+
+    <!-- Sun -->
+    <path
+        android:fillColor="#FFCA28"
+        android:pathData="M 130, 80 m -30, 0 a 30,30 0 1,0 60,0 a 30,30 0 1,0 -60,0" />
+
+    <!-- Cloud Shadow -->
+    <group android:translateY="6">
+        <path
+            android:fillColor="#1A000000"
+            android:pathData="M 50,132 
+                              A 25,25 0 0,1 55,87 
+                              A 38,38 0 0,1 118,65 
+                              A 30,30 0 0,1 168,85 
+                              A 25,25 0 0,1 160,132 Z" />
+    </group>
+
+    <!-- Cloud Bottom Fill (prevents gaps) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 60,130 L 150,130 L 150,100 L 60,100 Z" />
+
+    <!-- Main Cloud Bubbles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 50,130 
+                          A 25,25 0 0,1 55,85 
+                          A 38,38 0 0,1 118,63 
+                          A 30,30 0 0,1 168,83 
+                          A 25,25 0 0,1 160,130 Z" />
+
+</vector>

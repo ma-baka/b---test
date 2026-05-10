@@ -17,22 +17,12 @@ import java.util.List;
 
 public class ChartUtil {
     /**
-     * 显示图表
-     *
-     * @param context    上下文
-     * @param lineChart  图表对象
-     * @param xDataList  X轴数据
-     * @param yDataList  Y轴数据
-     * @param title      图表标题（如：XXX趋势图）
-     * @param curveLable 曲线图例名称（如：--用电量/时间）
-     * @param unitName   坐标点击弹出提示框中数字单位（如：KWH）
+     * 显示单线图表
      */
     public static void showChart(Context context, LineChart lineChart, List<String> xDataList,
                                  List<Entry> yDataList, String title, String curveLable, String unitName) {
-        // 设置数据
-        lineChart.setData(setLineData(context, xDataList, yDataList, curveLable));
+        lineChart.setData(setLineData(context, xDataList, yDataList, curveLable, 0xFF64B5F6));
         CustomMarkerView mv = new CustomMarkerView(context, R.layout.chart_marker_view, unitName);
-        // set the marker to the chart
         lineChart.setMarkerView(mv);
         // 是否在折线图上添加边框
         lineChart.setDrawBorders(true);
@@ -42,7 +32,7 @@ public class ChartUtil {
         lineChart.setDescriptionTextSize(16f);
         // 标题字体颜色
         lineChart.setDescriptionColor(context.getApplicationContext().getResources()
-                .getColor(R.color.txt_black_light));
+                .getColor(R.color.white));
         // 如果没有数据的时候，会显示这个，类似文本框的placeholder
         lineChart.setNoDataTextDescription("暂无数据");
         // 是否显示表格颜色
@@ -105,8 +95,73 @@ public class ChartUtil {
      * @param yDataList y轴数据
      * @return LineData
      */
+    /**
+     * 显示双线图表（最高/最低温度）
+     */
+    public static void showDualChart(Context context, LineChart lineChart, List<String> xDataList,
+                                     List<Entry> yDataMax, String labelMax, int colorMax,
+                                     List<Entry> yDataMin, String labelMin, int colorMin) {
+        ArrayList<LineDataSet> dataSets = new ArrayList<>();
+        dataSets.add(makeDataSet(yDataMax, labelMax, colorMax));
+        dataSets.add(makeDataSet(yDataMin, labelMin, colorMin));
+        lineChart.setData(new LineData(xDataList, dataSets));
+        lineChart.setMarkerView(new CustomMarkerView(context, R.layout.chart_marker_view, "℃"));
+
+        // 基础设置
+        lineChart.setDrawBorders(false);
+        lineChart.setDrawGridBackground(false);
+        lineChart.setDescription("");
+        lineChart.setNoDataTextDescription("暂无数据");
+        lineChart.setTouchEnabled(true);
+        lineChart.setDragEnabled(true);
+        lineChart.setScaleEnabled(true);
+        lineChart.setPinchZoom(false);
+
+        Legend mLegend = lineChart.getLegend();
+        mLegend.setForm(Legend.LegendForm.SQUARE);
+        mLegend.setFormSize(8f);
+        mLegend.setTextColor(context.getApplicationContext().getResources().getColor(R.color.white));
+        mLegend.setTextSize(12f);
+        mLegend.setEnabled(true);
+        mLegend.setXEntrySpace(20f);
+        mLegend.setFormToTextSpace(8f);
+
+        lineChart.getAxisRight().setEnabled(false);
+
+        XAxis xAxis = lineChart.getXAxis();
+        xAxis.setDrawLabels(true);
+        xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+        xAxis.setTextColor(context.getApplicationContext().getResources().getColor(R.color.white));
+        xAxis.setDrawGridLines(false);
+
+        YAxis yAxis = lineChart.getAxisLeft();
+        yAxis.setTextColor(context.getApplicationContext().getResources().getColor(R.color.white));
+
+        lineChart.animateX(1500);
+    }
+
+    private static LineDataSet makeDataSet(List<Entry> data, String label, int color) {
+        LineDataSet ds = new LineDataSet(data, label);
+        ds.setDrawValues(false);
+        ds.setDrawCircles(true);
+        ds.setCircleSize(4f);
+        ds.setHighlightEnabled(true);
+        ds.setLineWidth(2.0f);
+        ds.setColor(color);
+        ds.setCircleColor(color);
+        ds.setFillColor(color);
+        ds.setDrawCircleHole(false);
+        ds.setFillAlpha(40);
+        ds.setDrawFilled(true);
+        ds.setAxisDependency(YAxis.AxisDependency.LEFT);
+        ds.setValueTextSize(14f);
+        ds.setCubicIntensity(0.2f);
+        ds.setDrawCubic(true);
+        return ds;
+    }
+
     public static LineData setLineData(Context context, List<String> xDataList, List<Entry> yDataList,
-                                       String curveLable) {
+                                       String curveLable, int color) {
         // LineDataSet表示一条曲线数据对象
         ArrayList<LineDataSet> lineDataSets = new ArrayList<LineDataSet>();
         // y轴的数据集合
@@ -125,14 +180,14 @@ public class ChartUtil {
         // 显示的圆形大小
         lineDataSet.setCircleSize(4f);
         // 显示颜色
-        lineDataSet.setColor(context.getApplicationContext().getResources().getColor(R.color.bg_blue));
+        lineDataSet.setColor(color);
         // 圆形的颜色
-        lineDataSet.setCircleColor(context.getApplicationContext().getResources().getColor(R.color.bg_blue));
+        lineDataSet.setCircleColor(color);
         // 高亮的线的颜色
         lineDataSet.setHighLightColor(context.getApplicationContext().getResources()
                 .getColor(R.color.text_yellow));
         // 设置坐标点的颜色
-        lineDataSet.setFillColor(context.getApplicationContext().getResources().getColor(R.color.bg_blue));
+        lineDataSet.setFillColor(color);
         // 设置坐标点为空心环状
         lineDataSet.setDrawCircleHole(false);
         // lineDataSet.setValueTextSize(9f);

@@ -14,10 +14,8 @@ import android.content.Intent;
 import android.view.Gravity;
 import android.widget.Toast;
 
-import static com.baidu.mapapi.BMapManager.getContext;
 
 public class Splash extends AppCompatActivity {
-
 
     String[] permissions = new String[]{
             Manifest.permission.ACCESS_COARSE_LOCATION, // GPS定位权限
@@ -41,13 +39,13 @@ public class Splash extends AppCompatActivity {
 
     private void checkPermissions(){
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            int q1 = ContextCompat.checkSelfPermission(getContext(), permissions[0]);
-            int q2 = ContextCompat.checkSelfPermission(getContext(), permissions[1]);
-            int q3 = ContextCompat.checkSelfPermission(getContext(), permissions[2]);
-            int q4 = ContextCompat.checkSelfPermission(getContext(), permissions[3]);
-            int q5 = ContextCompat.checkSelfPermission(getContext(), permissions[4]);
-            int q6 = ContextCompat.checkSelfPermission(getContext(), permissions[5]);
-            int q7 = ContextCompat.checkSelfPermission(getContext(), permissions[6]);
+            int q1 = ContextCompat.checkSelfPermission(Splash.this, permissions[0]);
+            int q2 = ContextCompat.checkSelfPermission(Splash.this, permissions[1]);
+            int q3 = ContextCompat.checkSelfPermission(Splash.this, permissions[2]);
+            int q4 = ContextCompat.checkSelfPermission(Splash.this, permissions[3]);
+            int q5 = ContextCompat.checkSelfPermission(Splash.this, permissions[4]);
+            int q6 = ContextCompat.checkSelfPermission(Splash.this, permissions[5]);
+            int q7 = ContextCompat.checkSelfPermission(Splash.this, permissions[6]);
             // 权限是否已经授权 GRANTED---授权  DINIED---拒绝
             if (q1 != PackageManager.PERMISSION_GRANTED ||
                     q2 != PackageManager.PERMISSION_GRANTED ||
